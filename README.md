@@ -1,0 +1,30 @@
+# @worshipcifras/chords
+
+Lógica pura de cifras do Worship Cifras: interpretação do texto (`parseSong`), transposição
+(`transposeChords`, `transposeTone`, `parseCapo`) e tokenização. Sem React, Firestore ou APIs do
+navegador. É a fonte única usada pelo app, pelo site público e pelo job do acervo.
+
+## Uso
+
+```sh
+npm install github:gustavohonorio/worshipcifras_chords#v1.0.0
+```
+
+```js
+import { parseSong, transposeChords } from '@worshipcifras/chords';
+```
+
+## Formato da cifra
+
+- `[Refrão]`: parte da música
+- `"letra"`: letra
+- o resto: acordes (ou linhas mistas de acordes e palavras)
+- `\n` literal (gravado no banco) vale como quebra de linha
+
+## Mudanças
+
+1. Altere `src/`, os testes em `test/` e, se mudar alguma exportação, o `index.d.ts`.
+2. `npm test && npm run typecheck`.
+3. Suba a versão no `package.json`, faça o merge e crie a tag: `git tag vX.Y.Z && git push --tags`.
+4. Em cada repositório que deve receber a mudança:
+   `npm install github:gustavohonorio/worshipcifras_chords#vX.Y.Z` (no site: `pnpm add ...`).

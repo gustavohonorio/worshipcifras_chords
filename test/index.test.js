@@ -1,0 +1,17 @@
+import * as chords from '../src/index.js';
+
+describe('exportações do pacote', () => {
+  it('expõe toda a API pública', () => {
+    expect(Object.keys(chords).sort()).toEqual([
+      'TONE_NAMES', 'isChord', 'isDisplayChord', 'isValidTone', 'normalizeLineBreaks', 'noteNamesForKey',
+      'parseCapo', 'parseSong', 'tokenizeSong', 'transposeChord', 'transposeChords', 'transposeTone',
+    ]);
+  });
+
+  it('TONE_NAMES lista os 24 tons e isValidTone os reconhece', () => {
+    expect(chords.TONE_NAMES).toHaveLength(24);
+    expect(chords.TONE_NAMES.every(chords.isValidTone)).toBe(true);
+    expect(chords.isValidTone('H')).toBe(false);
+    expect(chords.isValidTone(undefined)).toBe(false);
+  });
+});

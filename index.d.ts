@@ -1,0 +1,42 @@
+// Tipos da lib (src/ é JavaScript). Mantenha em sincronia com as exportações de src/index.js.
+
+export type SpacePiece = { type: 'space'; text: string };
+export type ChordPiece = { type: 'chord'; text: string };
+export type LyricPiece = { type: 'lyric'; text: string };
+export type LyricWord = { text: string; isChord: boolean };
+
+export type PartLine = { key: string; type: 'part'; text: string };
+export type LyricsLine = { key: string; type: 'lyrics'; text: string };
+export type ChordsLine = { key: string; type: 'chords'; pieces: (SpacePiece | ChordPiece)[] };
+export type MixedLine = {
+  key: string;
+  type: 'mixed';
+  text: string;
+  pieces: (SpacePiece | ChordPiece | LyricPiece)[];
+  lyricWords: LyricWord[];
+};
+export type SongLine = PartLine | LyricsLine | ChordsLine | MixedLine;
+export type ParsedSong = { lines: SongLine[]; chords: string[] };
+
+export type SongToken = { type: 'part' | 'lyrics' | 'chord'; content: string };
+
+export function parseSong(text: string): ParsedSong;
+export function isDisplayChord(word: string): boolean;
+
+export function normalizeLineBreaks(text: string): string;
+export function tokenizeSong(text: string): SongToken[];
+
+export function noteNamesForKey(rootIndex: number, isMinor?: boolean): string[];
+export function transposeTone(tone: string, shift: number): string;
+export function transposeTone<T>(tone: T, shift: number): T | string;
+export function isChord(word: string): boolean;
+export function transposeChord(chord: string, shift: number, names?: string[]): string;
+export function parseCapo(capo: unknown): number;
+export function transposeChords(
+  text: string | null | undefined,
+  originalTone: string | null | undefined,
+  newTone: string | null | undefined,
+  capo?: unknown,
+): string;
+export const TONE_NAMES: string[];
+export function isValidTone(tone: unknown): boolean;

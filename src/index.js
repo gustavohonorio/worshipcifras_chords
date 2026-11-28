@@ -1,0 +1,8 @@
+// Lógica pura de cifras (sem React, Firestore ou APIs do navegador), fonte única do app
+// (worshipcifras_frontend), do site (worshipcifras_site) e do job do acervo (worshipcifras_acervo).
+export { parseSong, isDisplayChord } from './parseSong.js';
+export {
+  transposeChords, transposeChord, parseCapo, isChord, noteNamesForKey, transposeTone,
+  TONE_NAMES, isValidTone,
+} from './transpose.js';
+export { tokenizeSong, normalizeLineBreaks } from './tokenize.js';
