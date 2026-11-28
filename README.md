@@ -7,7 +7,7 @@ navegador. É a fonte única usada pelo app, pelo site público e pelo job do ac
 ## Uso
 
 ```sh
-npm install github:gustavohonorio/worshipcifras_chords#v1.0.0
+npm install github:gustavohonorio/worshipcifras_chords#v1.1.0
 ```
 
 ```js

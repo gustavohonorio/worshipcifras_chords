@@ -10,8 +10,8 @@ describe('parseSong', () => {
 
     expect(lines).toEqual([
       { key: '0-0', type: 'part', text: '[Intro]' },
-      { key: '1-1', type: 'chords', pieces: [chord('C'), space('  '), chord('G/B')] },
-      { key: '2-0', type: 'lyrics', text: 'Senhor, eu te amo' },
+      { key: '1-1', type: 'chords', pieces: [chord('C'), space('  '), chord('G/B')], positioned: true },
+      { key: '2-0', type: 'lyrics', text: 'Senhor, eu te amo', rawText: 'Senhor, eu te amo' },
     ]);
     expect(chords).toEqual(['C', 'G/B']);
   });
@@ -39,7 +39,42 @@ describe('parseSong', () => {
       key: '0-0',
       type: 'chords',
       pieces: [space('   '), chord('Am'), space('     '), chord('F7M'), space(' ')],
+      positioned: true,
     });
+  });
+
+  describe('posição dos acordes (positioned)', () => {
+    const positioned = (text) => parseSong(text).lines.filter((l) => l.type === 'chords').map((l) => l.positioned);
+
+    it('tem posição quando há 2 ou mais espaços entre acordes', () => {
+      expect(positioned('Bm7(11)       A4\n"Senhor, o Teu amor"')).toEqual([true]);
+    });
+
+    it('tem posição quando a linha começa com espaço', () => {
+      expect(positioned('      D/F#\n"Me arrebatou"')).toEqual([true]);
+    });
+
+    it('não tem posição com os acordes juntos no começo da linha', () => {
+      expect(positioned('Bm7(11) A4 \n"Senhor, o Teu amor"\nD/F#\n"Me arrebatou"')).toEqual([false, false]);
+    });
+
+    it('espaços só no fim da linha não contam', () => {
+      expect(positioned('G Am   \n"Onde eu possa estar"')).toEqual([false]);
+    });
+
+    it('não vale para o trecho que continua a linha de uma parte ou letra', () => {
+      expect(positioned('[Intro]  G   D\n"Letra"')).toEqual([false]);
+      expect(positioned('"Letra"   G   D\n"Letra"')).toEqual([false]);
+    });
+
+    it('vale no formato do robô (letra entre aspas, acordes acima)', () => {
+      expect(positioned('[Intro]\nG  D\n"Letra"\n  C    G\n"Outra letra"')).toEqual([true, true]);
+    });
+  });
+
+  it('guarda a letra entre aspas com os espaços em rawText', () => {
+    const { lines } = parseSong('   C\n"  Me arrebatou  "');
+    expect(lines[1]).toEqual({ key: '1-0', type: 'lyrics', text: 'Me arrebatou', rawText: '  Me arrebatou  ' });
   });
 
   it('remove espaços nas pontas de partes e letras', () => {
@@ -50,8 +85,8 @@ describe('parseSong', () => {
   it('separa letras com várias linhas', () => {
     const { lines } = parseSong('"linha 1\nlinha 2"');
     expect(lines).toEqual([
-      { key: '0-0', type: 'lyrics', text: 'linha 1' },
-      { key: '0-1', type: 'lyrics', text: 'linha 2' },
+      { key: '0-0', type: 'lyrics', text: 'linha 1', rawText: 'linha 1' },
+      { key: '0-1', type: 'lyrics', text: 'linha 2', rawText: 'linha 2' },
     ]);
   });
 

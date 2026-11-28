@@ -18,6 +18,13 @@ const isAmbiguousLyric = (word, trimmedLine) => {
   return (lower === 'em' || lower === 'a' || lower === 'e') && trimmedLine.length > 8;
 };
 
+// A linha de acordes tem posição (os espaços põem cada acorde sobre a sílaba) quando começa
+// com espaço ou tem 2 ou mais espaços entre dois acordes. Um acorde só, no começo da linha,
+// não conta: não dá para saber se ele está no lugar. Só vale para uma linha inteira do texto:
+// um trecho que continua a linha de uma parte ou letra (ex.: "[Intro] G  D") não começa na
+// coluna 0.
+const isPositioned = (line, isWholeLine) => isWholeLine && (/^\s+\S/.test(line) || /\S\s{2,}\S/.test(line));
+
 // Divide a linha em pedaços de espaço e de palavra, preservando os espaços originais.
 const splitPieces = (line) => Array.from(line.matchAll(/(\s+)|(\S+)/g), (m) => (
   m[1] ? { type: 'space', text: m[1] } : { type: 'word', text: m[2] }
@@ -30,8 +37,10 @@ const splitPieces = (line) => Array.from(line.matchAll(/(\s+)|(\S+)/g), (m) => (
  * - lines: uma entrada por linha, na ordem do texto. Cada uma tem `key` (identificador
  *   estável) e `type`:
  *   - 'part':   guia da música, ex.: "[Refrão]" (`text`, sem espaços nas pontas)
- *   - 'lyrics': letra entre aspas (`text`, sem as aspas e sem espaços nas pontas)
- *   - 'chords': linha só com acordes (`pieces`: { type: 'space' | 'chord', text })
+ *   - 'lyrics': letra entre aspas (`text`, sem as aspas e sem espaços nas pontas; `rawText`,
+ *               sem as aspas e com os espaços, para alinhar com os acordes de cima)
+ *   - 'chords': linha só com acordes (`pieces`: { type: 'space' | 'chord', text }, e
+ *               `positioned`: os espaços da linha marcam a posição dos acordes; ver isPositioned)
  *   - 'mixed':  linha com acordes e outras palavras (`pieces`: { type: 'space' | 'chord' | 'lyric', text },
  *               e `lyricWords`: palavras da linha para a aba Letra, cada uma com `isChord`)
  * - chords: acordes distintos, na ordem em que aparecem.
@@ -57,8 +66,12 @@ export const parseSong = (text) => {
       if (token.type === 'chord' && fragments.length > 1 && isBoundary && line.trim() === '') return;
       const trimmedLine = line.trim();
 
-      if (token.type === 'part' || token.type === 'lyrics') {
-        lines.push({ key, type: token.type, text: trimmedLine });
+      if (token.type === 'part') {
+        lines.push({ key, type: 'part', text: trimmedLine });
+        return;
+      }
+      if (token.type === 'lyrics') {
+        lines.push({ key, type: 'lyrics', text: trimmedLine, rawText: line });
         return;
       }
 
@@ -68,7 +81,7 @@ export const parseSong = (text) => {
           piece.type === 'space' ? piece : { type: 'chord', text: piece.text }
         ));
         pieces.forEach((piece) => piece.type === 'chord' && chords.add(piece.text));
-        lines.push({ key, type: 'chords', pieces });
+        lines.push({ key, type: 'chords', pieces, positioned: isPositioned(line, !isBoundary) });
         return;
       }
 

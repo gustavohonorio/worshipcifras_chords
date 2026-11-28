@@ -6,8 +6,10 @@ export type LyricPiece = { type: 'lyric'; text: string };
 export type LyricWord = { text: string; isChord: boolean };
 
 export type PartLine = { key: string; type: 'part'; text: string };
-export type LyricsLine = { key: string; type: 'lyrics'; text: string };
-export type ChordsLine = { key: string; type: 'chords'; pieces: (SpacePiece | ChordPiece)[] };
+/** text: sem as aspas e sem espaços nas pontas. rawText: sem as aspas, com os espaços. */
+export type LyricsLine = { key: string; type: 'lyrics'; text: string; rawText: string };
+/** positioned: os espaços da linha marcam a posição dos acordes (começa com espaço ou tem 2+ espaços entre acordes). */
+export type ChordsLine = { key: string; type: 'chords'; pieces: (SpacePiece | ChordPiece)[]; positioned: boolean };
 export type MixedLine = {
   key: string;
   type: 'mixed';
