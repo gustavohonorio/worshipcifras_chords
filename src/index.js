@@ -6,3 +6,4 @@ export {
   TONE_NAMES, isValidTone,
 } from './transpose.js';
 export { tokenizeSong, normalizeLineBreaks } from './tokenize.js';
+export { chordShape } from './shapes.js';

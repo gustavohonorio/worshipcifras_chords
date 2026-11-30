@@ -1,7 +1,8 @@
 # @worshipcifras/chords
 
 Lógica pura de cifras do Worship Cifras: interpretação do texto (`parseSong`), transposição
-(`transposeChords`, `transposeTone`, `parseCapo`) e tokenização. Sem React, Firestore ou APIs do
+(`transposeChords`, `transposeTone`, `parseCapo`), tokenização e formas de violão para os
+diagramas de acorde (`chordShape`). Sem React, Firestore ou APIs do
 navegador. É a fonte única usada pelo app, pelo site público e pelo job do acervo.
 
 ## Uso
