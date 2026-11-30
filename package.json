@@ -1,6 +1,6 @@
 {
   "name": "@worshipcifras/chords",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Lógica pura de cifras do Worship Cifras (interpretação, transposição, tokenização e formas de acorde).",
   "type": "module",
   "exports": {

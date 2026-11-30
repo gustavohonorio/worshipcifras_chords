@@ -1,4 +1,5 @@
 import { transposeChords, transposeChord, transposeTone, parseCapo, isChord } from '../src/transpose.js';
+import { parseSong } from '../src/parseSong.js';
 
 describe('transposeChords', () => {
   describe('subir e descer semitons', () => {
@@ -220,8 +221,21 @@ describe('isChord', () => {
     expect(isChord(word)).toBe(true);
   });
 
-  it.each(['Senhor', 'Deus', 'Amém', 'c', 'H7', 'x2', '[Intro]'])('%s não é acorde', (word) => {
+  it.each(['Senhor', 'Deus', 'Amém', 'c', 'H7', 'x2', '[Intro]', '(2x)', 'C/', 'Bb7(9/13'])('%s não é acorde', (word) => {
     expect(isChord(word)).toBe(false);
+  });
+
+  it.each(['Bb7(9/13)', 'G7(b9/#11)/B', 'C7(9,11)'])('%s: barra e vírgula entre parênteses separam extensões', (word) => {
+    expect(isChord(word)).toBe(true);
+  });
+
+  it('transpõe a tônica e o baixo, sem tocar nas extensões entre parênteses', () => {
+    expect(transposeChord('Bb7(9/13)', 2)).toBe('C7(9/13)');
+    expect(transposeChord('G7(b9/#11)/B', 2)).toBe('A7(b9/#11)/C#');
+  });
+
+  it('linha com 7(9/13) é linha de acordes, não mista', () => {
+    expect(parseSong('F6/D# Dm7 F/C Bb7(9/13)').lines[0].type).toBe('chords');
   });
 });
 
