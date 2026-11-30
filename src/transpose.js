@@ -52,9 +52,10 @@ export const transposeTone = (tone, shift) => {
   return (parsed.isMinor ? MINOR_TONE_NAMES : MAJOR_TONE_NAMES)[mod12(parsed.index + shift)];
 };
 
-// Acorde: tônica + sufixo (m, 7, 7M, maj7, sus4, add9, dim, º, 7(9), m7(b5)...) + baixo opcional.
-// A tônica precisa ser maiúscula, para não confundir com palavras comuns.
-const CHORD_REGEX = /^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|[0-9]|[#b+\-º°ø()])*)(?:\/([A-G][#b]?))?$/;
+// Acorde: tônica + sufixo (m, 7, 7M, maj7, sus4, add9, dim, º, 7(9), m7(b5), 7(9/13)...) + baixo
+// opcional. Entre parênteses, a barra e a vírgula separam extensões (7(9/13), 7(b9,#11)) e não
+// são baixo. A tônica precisa ser maiúscula, para não confundir com palavras comuns.
+const CHORD_REGEX = /^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|[0-9]|[#b+\-º°ø()]|\([0-9#b+\-/,]+\))*)(?:\/([A-G][#b]?))?$/;
 
 export const isChord = (word) => CHORD_REGEX.test(word);
 
