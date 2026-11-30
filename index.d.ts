@@ -42,3 +42,8 @@ export function transposeChords(
 ): string;
 export const TONE_NAMES: string[];
 export function isValidTone(tone: unknown): boolean;
+
+/** Casa de uma corda: número (0 = solta) ou "x" (não soa). */
+export type Fret = number | 'x';
+/** Forma do acorde no violão, do 6º (Mi grave) ao 1º (Mi agudo), ou null se não houver. */
+export function chordShape(name: string): Fret[] | null;
