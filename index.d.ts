@@ -24,6 +24,8 @@ export type SongToken = { type: 'part' | 'lyrics' | 'chord'; content: string };
 
 export function parseSong(text: string): ParsedSong;
 export function isDisplayChord(word: string): boolean;
+/** Letra da cifra, uma linha cantada por linha, sem acordes, partes nem sublinhados (busca por trecho). */
+export function extractLyrics(text: string | null | undefined): string;
 
 export function normalizeLineBreaks(text: string): string;
 export function tokenizeSong(text: string): SongToken[];

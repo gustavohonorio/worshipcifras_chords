@@ -4,13 +4,13 @@ Lógica pura de cifras do Worship Cifras: interpretação do texto (`parseSong`)
 (`transposeChords`, `transposeTone`, `parseCapo`), tokenização, detecção do tom pelos acordes
 (`detectKey`, `compareTone`, `analyzeKey`; o tom gravado vale pela abertura da música, e `compareTone`
 diz se a correção pode ser automática) e formas de violão para os
-diagramas de acorde (`chordShape`). Sem React, Firestore ou APIs do
-navegador. É a fonte única usada pelo app, pelo site público e pelo job do acervo.
+diagramas de acorde (`chordShape`), além da letra pura para a busca por trecho (`extractLyrics`). Sem React, Firestore ou APIs do
+navegador. É a fonte única usada pelo app, pelo site público, pelo job do acervo e pelas Cloud Functions.
 
 ## Uso
 
 ```sh
-npm install github:gustavohonorio/worshipcifras_chords#v1.4.0
+npm install github:gustavohonorio/worshipcifras_chords#v1.5.0
 ```
 
 ```js

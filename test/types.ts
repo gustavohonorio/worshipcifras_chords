@@ -1,5 +1,5 @@
 // Verificação de tipos do index.d.ts (rodada por npm run typecheck, não pelo vitest).
-import { parseSong, transposeChords, transposeTone, TONE_NAMES, isValidTone, chordShape, compareTone, analyzeKey, capoFrets, type Fret, type SongLine } from '@worshipcifras/chords';
+import { extractLyrics, parseSong, transposeChords, transposeTone, TONE_NAMES, isValidTone, chordShape, compareTone, analyzeKey, capoFrets, type Fret, type SongLine } from '@worshipcifras/chords';
 
 const lines: SongLine[] = parseSong('[Intro] G D').lines;
 const text: string = transposeChords('G D', 'G', 'A', '2º casa');
@@ -12,3 +12,4 @@ export { lines, text, tone, maybe, ok, shape, cmp };
 const conf: 'high' | 'low' | undefined = compareTone('F', '[Refrão]\nC G Am F', { capo: '5º casa' }).confidence;
 const opening: string | undefined = analyzeKey(['C', 'G', 'Am', 'F'])?.opening;
 const frets: number = capoFrets('2º casa');
+const lyrics: string = extractLyrics('"Santo"');
