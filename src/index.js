@@ -7,3 +7,4 @@ export {
 } from './transpose.js';
 export { tokenizeSong, normalizeLineBreaks } from './tokenize.js';
 export { chordShape } from './shapes.js';
+export { compareTone, detectKey, parseChordSymbol } from './key.js';
