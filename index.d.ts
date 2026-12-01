@@ -53,10 +53,22 @@ export type ChordSymbol = { root: number; quality: 'maj' | 'min' | 'dim' | 'aug'
 export function parseChordSymbol(chord: string): ChordSymbol | null;
 /** Tom detectado pelos acordes (na ordem em que aparecem), ou null com menos de 4 acordes. */
 export function detectKey(chords: string[]): { tone: string; fit: number; score: number; chordCount: number } | null;
-/** Compara o tom gravado com o detectado: ok, relative (G x Em), mismatch ou unknown. */
-export function compareTone(recordedTone: string, chords: string[], options?: { tolerance?: number }): {
+/**
+ * Compara o tom gravado com os acordes (o texto da cifra ou a lista de acordes em ordem): ok,
+ * relative (G x Em), mismatch ou unknown. Aceita o tom da abertura e o da música inteira.
+ * No mismatch, detected é o tom sugerido e confidence diz se a correção pode ser automática.
+ */
+export function compareTone(recordedTone: string, chords: string | string[], options?: { tolerance?: number; capo?: string | number | null }): {
   status: 'ok' | 'relative' | 'mismatch' | 'unknown';
   detected: string | null;
   recordedFit?: number;
   detectedFit?: number;
+  confidence?: 'high' | 'low';
+  reason?: string;
 };
+/** Tom sugerido (pela abertura), o da abertura e o da música inteira, ou null com menos de 4 acordes. */
+export function analyzeKey(chords: string | string[]): {
+  tone: string; fit: number; opening: string; whole: string; chordCount: number;
+} | null;
+/** Capotraste em casas: número, "5º casa", "5" ou vazio (0). */
+export function capoFrets(capo: unknown): number;
