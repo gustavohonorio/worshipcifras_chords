@@ -221,7 +221,9 @@ function mismatchReason(analysis, recorded, recordedFit, capo) {
   }
   if (frets > 0) return "cifra com capotraste";
   if (interval === 5 || interval === 7) return "o tom gravado é o IV ou o V do sugerido e pode ser a tônica real";
-  if (interval === 0) return "maior e menor da mesma tônica";
+  // Mesma tônica, modo trocado (A x Am). O intervalo acima compara os maiores equivalentes
+  // (Am -> C), por isso a checagem é pela tônica.
+  if (recorded.index === suggested.index) return "maior e menor da mesma tônica";
   if (tonicIsProminent(analysis.all, recorded, 2)) return "a tônica do tom gravado abre a música ou está entre os acordes mais usados";
   if (!tonicIsProminent(analysis.all, suggested, 3)) return "a tônica sugerida não abre a música nem está entre os acordes mais usados";
   const both = (key) => (scoreKey(analysis.openingChords, key).fit + scoreKey(analysis.all, key).fit) / 2;

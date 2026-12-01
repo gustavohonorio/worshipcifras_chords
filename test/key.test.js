@@ -93,6 +93,13 @@ describe('tom pela abertura (v1.4.0)', () => {
     expect(sounding.reason).toMatch(/tom que soa|o que soa/);
   });
 
+  it('maior x menor da mesma tônica fica com baixa confiança (A numa cifra em Am)', () => {
+    const text = cifra(['Verso', 'Am F C G Am F C G Am Dm Em Am F G Am']);
+    const result = compareTone('A', text);
+    expect(result).toMatchObject({ status: 'mismatch', detected: 'Am', confidence: 'low' });
+    expect(result.reason).toMatch(/mesma tônica/);
+  });
+
   it('lê o capotraste em número ou texto', () => {
     expect(capoFrets('5º casa')).toBe(5);
     expect(capoFrets(2)).toBe(2);
