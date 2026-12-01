@@ -47,3 +47,16 @@ export function isValidTone(tone: unknown): boolean;
 export type Fret = number | 'x';
 /** Forma do acorde no violão, do 6º (Mi grave) ao 1º (Mi agudo), ou null se não houver. */
 export function chordShape(name: string): Fret[] | null;
+
+export type ChordSymbol = { root: number; quality: 'maj' | 'min' | 'dim' | 'aug' | 'any' };
+/** Tônica (0 = C) e qualidade do acorde, ou null se não for acorde. */
+export function parseChordSymbol(chord: string): ChordSymbol | null;
+/** Tom detectado pelos acordes (na ordem em que aparecem), ou null com menos de 4 acordes. */
+export function detectKey(chords: string[]): { tone: string; fit: number; score: number; chordCount: number } | null;
+/** Compara o tom gravado com o detectado: ok, relative (G x Em), mismatch ou unknown. */
+export function compareTone(recordedTone: string, chords: string[], options?: { tolerance?: number }): {
+  status: 'ok' | 'relative' | 'mismatch' | 'unknown';
+  detected: string | null;
+  recordedFit?: number;
+  detectedFit?: number;
+};
