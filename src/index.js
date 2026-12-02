@@ -8,4 +8,5 @@ export {
 } from './transpose.js';
 export { tokenizeSong, normalizeLineBreaks } from './tokenize.js';
 export { chordShape } from './shapes.js';
+export { chordVoicings, chordTones, fingering } from './voicings.js';
 export { analyzeKey, capoFrets, compareTone, detectKey, parseChordSymbol } from './key.js';

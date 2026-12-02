@@ -50,6 +50,18 @@ export type Fret = number | 'x';
 /** Forma do acorde no violão, do 6º (Mi grave) ao 1º (Mi agudo), ou null se não houver. */
 export function chordShape(name: string): Fret[] | null;
 
+export type Barre = { fret: number; fromString: number; toString: number };
+export type Voicing = { frets: Fret[]; fingers: (number | null)[]; barre: Barre | null };
+/**
+ * Posições de violão do acorde (forma curada primeiro, depois as geradas pelas notas), da mais
+ * simples para a menos. Cordas do 6º ao 1º; dedos de 1 a 4; pestana com cordas numeradas 6 a 1.
+ */
+export function chordVoicings(name: string, options?: { limit?: number }): Voicing[];
+/** Notas do acorde na grafia brasileira (9 = add9, 4 = sus4, 2 = sus2), ou null. */
+export function chordTones(name: string): { root: number; bass: number; base: Fret[] | null; tones: { interval: number; optional: boolean }[] } | null;
+/** Dedos e pestana de uma posição, ou null se não couber em 4 dedos. */
+export function fingering(frets: Fret[]): { fingers: (number | null)[]; barre: Barre | null } | null;
+
 export type ChordSymbol = { root: number; quality: 'maj' | 'min' | 'dim' | 'aug' | 'any' };
 /** Tônica (0 = C) e qualidade do acorde, ou null se não for acorde. */
 export function parseChordSymbol(chord: string): ChordSymbol | null;
