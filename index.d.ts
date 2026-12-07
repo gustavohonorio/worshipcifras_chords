@@ -45,6 +45,12 @@ export function transposeChords(
 export const TONE_NAMES: string[];
 export function isValidTone(tone: unknown): boolean;
 
+/** Os 12 nomes fixos em bemol das tônicas dos pads (C, Db, D, Eb, E, F, Gb, G, Ab, A, Bb, B). */
+export const PAD_ROOTS: string[];
+export type PadKey = { root: string; quality: 'maj' | 'min' };
+/** Tônica e tipo do arquivo do pad para um tom do app ("F#" -> Gb/maj, "C#m" -> Db/min), ou null. */
+export function padKey(tone: unknown): PadKey | null;
+
 /** Casa de uma corda: número (0 = solta) ou "x" (não soa). */
 export type Fret = number | 'x';
 /** Forma do acorde no violão, do 6º (Mi grave) ao 1º (Mi agudo), ou null se não houver. */

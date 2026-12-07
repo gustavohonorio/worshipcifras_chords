@@ -1,6 +1,6 @@
 {
   "name": "@worshipcifras/chords",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Lógica pura de cifras do Worship Cifras (interpretação, transposição, tokenização, formas de acorde e detecção do tom).",
   "type": "module",
   "exports": {
@@ -11,7 +11,10 @@
   },
   "main": "./src/index.js",
   "types": "./index.d.ts",
-  "files": ["src", "index.d.ts"],
+  "files": [
+    "src",
+    "index.d.ts"
+  ],
   "sideEffects": false,
   "engines": {
     "node": ">=22"
