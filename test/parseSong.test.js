@@ -21,6 +21,14 @@ describe('parseSong', () => {
     expect(lines.map((l) => l.type)).toEqual(['part', 'chords']);
   });
 
+  it('ignora caracteres invisíveis de largura zero colados nos acordes', () => {
+    const { lines, chords } = parseSong('​C9      D\n​  Eu olhei o meu dia\n​     D9      E4  E\n﻿A9  E');
+    expect(lines.map((l) => l.type)).toEqual(['chords', 'mixed', 'chords', 'chords']);
+    expect(lines[0].pieces).toEqual([chord('C9'), space('      '), chord('D')]);
+    expect(lines[1].text).toBe('Eu olhei o meu dia');
+    expect(chords).toEqual(['C9', 'D', 'D9', 'E4', 'E', 'A9']);
+  });
+
   it('não cria linha vazia entre o acorde e a letra entre aspas, mas mantém as linhas em branco do texto', () => {
     const { lines } = parseSong('"Me arrebatou"\nG5(7M) \n"Me arrebatou"\nD9 \n\n"Eu quero"\n[Refrão]\nBm');
     expect(lines.map((l) => l.type)).toEqual([
