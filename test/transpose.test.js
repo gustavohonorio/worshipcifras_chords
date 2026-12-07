@@ -134,6 +134,10 @@ describe('transposeChords', () => {
       expect(transposeChords('C\\nG', 'C', 'D')).toBe('D\nA');
     });
 
+    it('transpõe acordes com caractere invisível de largura zero colado', () => {
+      expect(transposeChords('​C9      D\n​  Eu olhei', 'C', 'D')).toBe('D9      E\n  Eu olhei');
+    });
+
     it('preserva o espaçamento entre acordes', () => {
       expect(transposeChords('  C     G/B   Am', 'C', 'D')).toBe('  D     A/C#  Bm');
     });
