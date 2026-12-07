@@ -3,7 +3,7 @@ import * as chords from '../src/index.js';
 describe('exportações do pacote', () => {
   it('expõe toda a API pública', () => {
     expect(Object.keys(chords).sort()).toEqual([
-      'TONE_NAMES', 'analyzeKey', 'capoFrets', 'chordShape', 'chordTones', 'chordVoicings', 'compareTone', 'detectKey', 'extractLyrics', 'fingering', 'isChord', 'isDisplayChord', 'isValidTone', 'normalizeLineBreaks', 'noteNamesForKey',
+      'PAD_ROOTS', 'TONE_NAMES', 'analyzeKey', 'capoFrets', 'chordShape', 'chordTones', 'chordVoicings', 'compareTone', 'detectKey', 'extractLyrics', 'fingering', 'isChord', 'isDisplayChord', 'isValidTone', 'normalizeLineBreaks', 'noteNamesForKey', 'padKey',
       'parseCapo', 'parseChordSymbol', 'parseSong', 'tokenizeSong', 'transposeChord', 'transposeChords', 'transposeTone',
     ]);
   });
