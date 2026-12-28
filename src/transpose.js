@@ -54,8 +54,9 @@ export const transposeTone = (tone, shift) => {
 
 // Acorde: tônica + sufixo (m, 7, 7M, maj7, sus4, add9, dim, º, 7(9), m7(b5), 7(9/13)...) + baixo
 // opcional. Entre parênteses, a barra e a vírgula separam extensões (7(9/13), 7(b9,#11)) e não
-// são baixo. A tônica precisa ser maiúscula, para não confundir com palavras comuns.
-const CHORD_REGEX = /^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|[0-9]|[#b+\-º°ø()]|\([0-9#b+\-/,]+\))*)(?:\/([A-G][#b]?))?$/;
+// são baixo. Fora deles, a barra antes de número também é extensão (D7/9, G#m5-/7) e a barra
+// invertida vale como barra (Bb\D). A tônica precisa ser maiúscula, para não confundir com palavras comuns.
+const CHORD_REGEX = /^(?!.*\([^)]*[/\\][#b]?[0-9][^)]*$)([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|[0-9]|[#b+\-º°ø()]|\([0-9#b+\-/,]+\)|[/\\](?=[#b]?[0-9]))*)(?:([/\\])([A-G][#b]?))?$/;
 
 export const isChord = (word) => CHORD_REGEX.test(word);
 
@@ -70,9 +71,9 @@ const transposeNote = (note, shift, names) => {
 export const transposeChord = (chord, shift, names = NATURAL) => {
   const match = typeof chord === 'string' && chord.match(CHORD_REGEX);
   if (!match) return chord;
-  const [, root, suffix, bass] = match;
+  const [, root, suffix, slash = '', bass] = match;
   const newRoot = transposeNote(root, shift, names);
-  return bass ? `${newRoot}${suffix}/${transposeNote(bass, shift, names)}` : `${newRoot}${suffix}`;
+  return `${newRoot}${suffix}${slash}${bass ? transposeNote(bass, shift, names) : ''}`;
 };
 
 // Capotraste no formato do seletor ("2º casa"). "Nenhum" ou valores inválidos contam como 0.

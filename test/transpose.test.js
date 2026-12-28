@@ -1,6 +1,13 @@
 import { transposeChords, transposeChord, transposeTone, parseCapo, isChord } from '../src/transpose.js';
 import { parseSong } from '../src/parseSong.js';
 
+describe('barra antes de número, invertida e solta', () => {
+  it.each(['D7/9', 'E7/9+', 'G#m5-/7', 'Em7/9/11', 'G6/9/B', 'Bb\\D'])('%s é acorde', (chord) => expect(isChord(chord)).toBe(true));
+  it.each([['D7/9', 'E7/9'], ['G6/9/B', 'A6/9/C#'], ['Bb\\D', 'C\\E']])(
+    '%s sobe um tom para %s', (chord, up) => expect(transposeChord(chord, 2)).toBe(up));
+  it.each(['/9', 'D/x', 'Deus/9', 'D//F#'])('%s não é acorde', (word) => expect(isChord(word)).toBe(false));
+});
+
 describe('transposeChords', () => {
   describe('subir e descer semitons', () => {
     it('sobe um tom (C -> D)', () => {
