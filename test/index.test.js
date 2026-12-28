@@ -3,8 +3,8 @@ import * as chords from '../src/index.js';
 describe('exportações do pacote', () => {
   it('expõe toda a API pública', () => {
     expect(Object.keys(chords).sort()).toEqual([
-      'PAD_ROOTS', 'TONE_NAMES', 'analyzeKey', 'capoFrets', 'chordShape', 'chordTones', 'chordVoicings', 'compareTone', 'detectKey', 'extractLyrics', 'fingering', 'isChord', 'isDisplayChord', 'isValidTone', 'normalizeLineBreaks', 'noteNamesForKey', 'padKey',
-      'parseCapo', 'parseChordSymbol', 'parseSong', 'tokenizeSong', 'transposeChord', 'transposeChords', 'transposeTone',
+      'PAD_ROOTS', 'TONE_NAMES', 'analyzeKey', 'capoFrets', 'chordShape', 'chordTones', 'chordVoicings', 'compareTone', 'detectKey', 'easyCapo', 'extractLyrics', 'fingering', 'isChord', 'isDisplayChord', 'isValidTone', 'normalizeLineBreaks', 'noteNamesForKey', 'padKey',
+      'parseCapo', 'parseChordSymbol', 'parseSong', 'simplifyChord', 'simplifyChords', 'tokenizeSong', 'transposeChord', 'transposeChords', 'transposeTone',
     ]);
   });
 
