@@ -110,3 +110,8 @@ describe('chordVoicings', () => {
     expect(chordVoicings('Refrão')).toEqual([]);
   });
 });
+
+it('lê a extensão depois da barra e a barra invertida', () => {
+  expect(chordTones('D7/9').tones).toEqual(chordTones('D7(9)').tones);
+  expect(chordTones('Bb\\D')).toEqual(chordTones('Bb/D'));
+});

@@ -10,7 +10,7 @@ navegador. É a fonte única usada pelo app, pelo site público, pelo job do ace
 ## Uso
 
 ```sh
-npm install github:gustavohonorio/worshipcifras_chords#v1.8.0
+npm install github:gustavohonorio/worshipcifras_chords#v1.8.1
 ```
 
 ```js

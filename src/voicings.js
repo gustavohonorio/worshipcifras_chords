@@ -28,7 +28,10 @@ const mod12 = (n) => ((n % 12) + 12) % 12;
  */
 export function chordTones(name) {
   // O baixo é a barra de fora dos parênteses: em "A7(4/9)" a barra é da extensão.
-  const match = typeof name === 'string' && name.trim().match(/^([A-G](?:#|b)?)((?:[^/(]|\([^)]*\))*)(?:\/([A-G](?:#|b)?))?$/);
+  // Já em "D7/9" a barra antes do número é extensão, e "\\" vale como "/".
+  const written = typeof name === 'string'
+    ? name.trim().replace(/\\/g, '/').replace(/\/(?=[#b]?\d)/g, ',') : '';
+  const match = written.match(/^([A-G](?:#|b)?)((?:[^/(]|\([^)]*\))*)(?:\/([A-G](?:#|b)?))?$/);
   if (!match) return null;
   const root = NOTE_INDEX[match[1]];
   if (root === undefined) return null;

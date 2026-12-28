@@ -6,7 +6,7 @@ describe('simplifyChord', () => {
   it.each([
     ['C', 'C'], ['C9', 'C'], ['Cadd9', 'C'], ['C7M', 'C'], ['Cmaj7', 'C'], ['G7', 'G'], ['F7+', 'F'],
     ['D/F#', 'D'], ['Bb7(9/13)', 'Bb'], ['A4', 'A'], ['Dsus2', 'D'], ['E5', 'E'], ['C+', 'C'],
-    ['Am7', 'Am'], ['F#m7(11)', 'F#m'], ['Am/G', 'Am'], ['Em7(9)', 'Em'],
+    ['Am7', 'Am'], ['D7/9', 'D'], ['Dm9/7', 'Dm'], ['B7/4', 'B'], ['Bb\\D', 'Bb'], ['G#m5-/7', 'Bm'], ['F#m7(11)', 'F#m'], ['Am/G', 'Am'], ['Em7(9)', 'Em'],
   ])('%s vira %s', (chord, simple) => expect(simplifyChord(chord)).toBe(simple));
 
   it('meio-diminuto e diminuto viram o acorde fácil com as mesmas notas', () => {
