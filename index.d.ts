@@ -92,3 +92,10 @@ export function analyzeKey(chords: string | string[]): {
 } | null;
 /** Capotraste em casas: número, "5º casa", "5" ou vazio (0). */
 export function capoFrets(capo: unknown): number;
+
+/** Acorde básico (maior ou menor) no lugar de `chord`: C9 -> C, D/F# -> D, Bm7(5-) -> Dm, C#º -> A7. */
+export function simplifyChord(chord: string, options?: { minorIfOpen?: boolean }): string;
+/** Cifra com os acordes simplificados, mantendo a letra e a coluna dos acordes. `tone`: tom dos acordes escritos. */
+export function simplifyChords(text: string | null | undefined, tone?: string | null): string;
+/** Casa do capotraste (0 a 5) com menos pestanas, no mesmo som; sem ganho que valha a troca, `current`. */
+export function easyCapo(text: string | null | undefined, tone?: string | null, current?: number): number;
